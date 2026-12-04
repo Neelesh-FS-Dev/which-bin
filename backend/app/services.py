@@ -311,8 +311,12 @@ def get_catalogue(session: Session, region_id: str) -> dict[str, Any]:
     region, rev = resolve(session, region_id)
     rules = CATALOGUE.rules_for(session, region.id)
     items = [
-        {"id": item_id, "name": CATALOGUE.item_names[item_id], "material": CATALOGUE.item_materials[item_id],
-         "aliases": CATALOGUE.index.aliases_for(item_id)}
+        {
+            "id": item_id,
+            "name": CATALOGUE.item_names[item_id],
+            "material": CATALOGUE.item_materials[item_id],
+            "aliases": CATALOGUE.index.aliases_for(item_id),
+        }
         for item_id in sorted(rules)
     ]
     return {
