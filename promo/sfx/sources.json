@@ -1,0 +1,51 @@
+{
+  "_note": "Provenance for every sound effect used in the promo. Found through Openverse (license filter: CC0, commercial use, source Freesound). Preview MP3s are Freesound's high-quality previews, as Openverse serves them. Chosen by title and duration; not auditioned by ear in this session.",
+  "whoosh": {
+    "file": "whoosh.wav",
+    "title": "Swosh swoosh whoosh air sound, free, high quality",
+    "creator": "qubodup",
+    "page_url": "https://freesound.org/people/qubodup/sounds/60026",
+    "preview_url": "https://cdn.freesound.org/previews/60/60026_71257-hq.mp3",
+    "openverse_id": "f1dc6045-7965-41de-87f8-4731d2583fd2",
+    "licence": "CC0 1.0",
+    "source_duration_s": 0.49,
+    "use_s": 0.49,
+    "fade_out_s": 0.0
+  },
+  "click": {
+    "file": "click.wav",
+    "title": "SFX UI Button Click",
+    "creator": "suntemple",
+    "page_url": "https://freesound.org/people/suntemple/sounds/253168",
+    "preview_url": "https://cdn.freesound.org/previews/253/253168_4404552-hq.mp3",
+    "openverse_id": "ea9dc47e-7f07-45dd-8aa6-8c9e25609251",
+    "licence": "CC0 1.0",
+    "source_duration_s": 0.16,
+    "use_s": 0.16,
+    "fade_out_s": 0.0
+  },
+  "rise": {
+    "file": "rise.wav",
+    "title": "Riser",
+    "creator": "Rizzard",
+    "page_url": "https://freesound.org/people/Rizzard/sounds/561207",
+    "preview_url": "https://cdn.freesound.org/previews/561/561207_10825267-hq.mp3",
+    "openverse_id": "96a9062b-be8d-42ae-aacc-f64d3a34294a",
+    "licence": "CC0 1.0",
+    "source_duration_s": 2.0,
+    "use_s": 1.2,
+    "fade_out_s": 0.25
+  },
+  "chime": {
+    "file": "chime.wav",
+    "title": "Single chime",
+    "creator": "LloydEvans09",
+    "page_url": "https://freesound.org/people/LloydEvans09/sounds/185822",
+    "preview_url": "https://cdn.freesound.org/previews/185/185822_2567799-hq.mp3",
+    "openverse_id": "41c6cb5b-91b5-4574-ae96-74a555b6247b",
+    "licence": "CC0 1.0",
+    "source_duration_s": 7.67,
+    "use_s": 2.0,
+    "fade_out_s": 0.6
+  }
+}

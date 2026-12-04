@@ -1,0 +1,62 @@
+CREDITS AND LICENCES: Which Bin promo (English, neural voice)
+Checked 2026-12-04. Every item is listed with where it came from and the licence the source states.
+
+== Voice (narration) ==
+Voice:     Microsoft en-US-AndrewMultilingualNeural, rate -5% (script.json "voice").
+Generator: edge-tts 7.4.2, a Python package that calls Microsoft Edge's online text-to-speech service.
+Licence:   edge-tts is LGPL-3.0-only AND MIT (package metadata). The voice is a Microsoft service.
+           NOT VERIFIED: the terms of Microsoft's Edge read-aloud service for commercial use. Check them before publishing.
+
+== Music ==
+Title:    Local Forecast
+Author:   Kevin MacLeod (incompetech.com)
+Source:   https://incompetech.com/music/royalty-free/music.html
+          download: https://incompetech.com/music/royalty-free/mp3-royaltyfree/Local%20Forecast.mp3 (file: audio/music/local-forecast.mp3)
+Licence:  Creative Commons Attribution 4.0 (CC BY 4.0), the library's free Creative Commons option. The library's licences page says it is free, requires a credit, and the FAQ gives the credit format. Commercial use is allowed under CC BY 4.0 with attribution.
+Credit line (paste into the post or the video description):
+          "Local Forecast" Kevin MacLeod (incompetech.com), Licensed under Creative Commons: By Attribution 4.0 License http://creativecommons.org/licenses/by/4.0/
+Measured: 165.2 s. Estimated tempo 123 BPM (build/music_check.py; an estimate, not checked by ear).
+NOT VERIFIED BY EAR: that the track is free of vocals and fits the brief's upbeat, modern tone. Listen before publishing.
+Not used:
+- Pixabay Music: a direct request returned HTTP 403, so nothing was downloaded. Not retried.
+- YouTube Audio Library: needs a signed-in Google account. Not used.
+
+== Sound effects ==
+Source: Openverse, filtered to CC0 and commercial use, from the Freesound collection. Openverse serves a Freesound high-quality preview MP3, and the full-quality original needs a login at Freesound, so the previews were used. Records and provenance: sfx/sources.json.
+- whoosh.wav: "Swosh swoosh whoosh air sound, free, high quality", by qubodup. CC0 1.0. https://freesound.org/people/qubodup/sounds/60026
+- click.wav:  "SFX UI Button Click", by suntemple. CC0 1.0. https://freesound.org/people/suntemple/sounds/253168
+- rise.wav:   "Riser", by Rizzard. CC0 1.0. https://freesound.org/people/Rizzard/sounds/561207 (used 1.2 s)
+- chime.wav:  "Single chime", by LloydEvans09. CC0 1.0. https://freesound.org/people/LloydEvans09/sounds/185822 (used 2.0 s)
+Processing: trimmed, faded, peak-normalised to -12 dBFS (build/sfx_prepare.py).
+NOT VERIFIED BY EAR: chosen by title and duration, not auditioned.
+Replaced: the generated ffmpeg tones from the first pass (kept in archive/generated-sfx-v1/).
+Pixabay Sound Effects: a direct request returned HTTP 403 earlier. Not retried.
+
+== Font ==
+Inter (Roman text for every on-screen word and caption), via @fontsource/inter 5.3.0 (npm).
+Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter). Licence: SIL Open Font License 1.1.
+Devanagari: none used.
+
+== App icon and brand ==
+Icon:   mobile/assets/icon.png (1024 x 1024) from this repository, copied to remotion/public/brand/icon.png.
+        NOT VERIFIED: whether the repository's mobile/LICENSE (MIT, copyright 650 Industries) covers this repository's own assets. Check before reuse outside this repository.
+Colours: design/tokens.json color.light (primary #0B5D3B, focusRing #1D4ED8, background, surface, text).
+Font:   design/tokens.json names the platform system font. The video uses Inter because a platform font cannot be bundled into a rendered video (facts.json F19).
+
+== Drawn graphics ==
+Check, phone-off and document icons, and the phone frame: drawn for this project (simple SVG strokes). No third-party icon set.
+
+== Software used to build the video ==
+Remotion 4.0.548 (remotion, @remotion/cli): licence "SEE LICENSE IN LICENSE.md". A for-profit company with more than 3 employees needs a company licence. CHECK whether that applies before publishing.
+React 18.3.1 and react-dom 18.3.1: MIT.
+Playwright 1.65.2: Apache-2.0. Records the live-app clip (not yet made).
+ffmpeg and ffprobe (Homebrew): mix, trim and measure. Not included in the outputs.
+numpy and Pillow (promo/.venv): review tools only (tempo estimate, contact sheets). Not included in the outputs. Licences not checked in this pass.
+
+== Content sources ==
+Every on-screen and spoken claim: promo/facts.json, checked by build/facts_check.py (28 claims, 24 facts, every repo path:line source resolves).
+
+== Not included or not yet made ==
+- Live-app recording: a stand-in only. Chromium (Playwright) recorded the app's web build served on 127.0.0.1, with the Guildford rule for "tin" approved by Neelesh Yadav in a local database. The recording is in outputs/_work/internal-review/recording/. No live URL exists.
+- App link on the end card and in the LinkedIn post: not set. Needs a live URL.
+- Guildford rules: not cleared for publication (facts.json F21, blocker B2, docs/licensing.md).

@@ -1,0 +1,13 @@
+Which bin your rubbish goes in depends on where you live. Guessing is not an option, so I built an app that answers only from rules a reviewer has approved.
+
+If there is no approved rule for an item, Which Bin says it does not know. It does not guess. Each answer shows its source and the date it was checked, and your council's rules are saved on your phone, so the answers still work offline.
+
+The interesting part was not the search. It was the review pipeline. Every rule is imported as a pending version, a second person has to approve it, and only approved versions are ever served. A typo gives you candidates to tap, never a confident wrong bin.
+
+Built with Expo, React Native, FastAPI, PostgreSQL and Redis.
+
+Code: github.com/Neelesh-FS-Dev/which-bin
+
+Would you trust an app that admits it does not know?
+
+#ReactNative #FastAPI #OpenData

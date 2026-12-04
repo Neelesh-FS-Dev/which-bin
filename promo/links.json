@@ -1,0 +1,6 @@
+{
+  "_note": "appUrl stays null until the live web URL is given. A final render refuses to run with appUrl null. Do not guess a URL.",
+  "appUrl": null,
+  "repoUrl": "https://github.com/Neelesh-FS-Dev/which-bin",
+  "repoLabel": "github.com/Neelesh-FS-Dev/which-bin"
+}

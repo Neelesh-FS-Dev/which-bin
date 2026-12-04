@@ -1,0 +1,164 @@
+{
+  "total_s": 40.0,
+  "target_s": 40.0,
+  "fps": 30,
+  "voice_mode": "neural",
+  "voice": {
+    "name": "en-US-AndrewMultilingualNeural",
+    "rate": "-5%"
+  },
+  "live_beat_source": "recording",
+  "flow_starts_s": [
+    0.0,
+    9.28,
+    13.886
+  ],
+  "flow_starts_source": "measured (raw/live-meta.json)",
+  "beats": [
+    {
+      "id": "b1_logo",
+      "start": 0.0,
+      "end": 3.0,
+      "duration_s": 3.0
+    },
+    {
+      "id": "b2_hook",
+      "start": 3.0,
+      "end": 7.0,
+      "duration_s": 4.0
+    },
+    {
+      "id": "b3_live",
+      "start": 7.0,
+      "end": 26.0,
+      "duration_s": 19.0
+    },
+    {
+      "id": "b4_features",
+      "start": 26.0,
+      "end": 33.0,
+      "duration_s": 7.0
+    },
+    {
+      "id": "b5_built",
+      "start": 33.0,
+      "end": 37.0,
+      "duration_s": 4.0
+    },
+    {
+      "id": "b6_cta",
+      "start": 37.0,
+      "end": 40.0,
+      "duration_s": 3.0
+    }
+  ],
+  "vo": [
+    {
+      "id": "b1_logo",
+      "start": 0.3,
+      "end": 2.167,
+      "duration_s": 1.872,
+      "text": "Which Bin."
+    },
+    {
+      "id": "b2_hook",
+      "start": 3.3,
+      "end": 6.233,
+      "duration_s": 2.928,
+      "text": "Which bin does it go in? It depends on where you live."
+    },
+    {
+      "id": "live_A",
+      "start": 7.3,
+      "end": 11.067,
+      "duration_s": 3.768,
+      "text": "Search \"tin\". The answer: Green recycling bin."
+    },
+    {
+      "id": "live_B",
+      "start": 16.567,
+      "end": 20.5,
+      "duration_s": 3.912,
+      "text": "Offline? Same answer, from rules on your phone."
+    },
+    {
+      "id": "live_C",
+      "start": 21.2,
+      "end": 25.1,
+      "duration_s": 3.912,
+      "text": "Unknown item? It says it does not know. It does not guess."
+    },
+    {
+      "id": "b4_features",
+      "start": 26.3,
+      "end": 30.6,
+      "duration_s": 4.296,
+      "text": "Only approved rules. Works offline. Shows its source."
+    },
+    {
+      "id": "b5_built",
+      "start": 33.3,
+      "end": 35.933,
+      "duration_s": 2.64,
+      "text": "Built with Expo and FastAPI."
+    },
+    {
+      "id": "b6_cta",
+      "start": 37.3,
+      "end": 39.467,
+      "duration_s": 2.16,
+      "text": "Try the app. Read the code."
+    }
+  ],
+  "sfx_cues": [
+    {
+      "sfx": "rise",
+      "t": 0.0
+    },
+    {
+      "sfx": "whoosh",
+      "t": 3.0
+    },
+    {
+      "sfx": "whoosh",
+      "t": 7.0
+    },
+    {
+      "sfx": "click",
+      "t": 8.833
+    },
+    {
+      "sfx": "click",
+      "t": 10.733
+    },
+    {
+      "sfx": "click",
+      "t": 12.967
+    },
+    {
+      "sfx": "click",
+      "t": 18.533
+    },
+    {
+      "sfx": "click",
+      "t": 21.033
+    },
+    {
+      "sfx": "click",
+      "t": 23.9
+    },
+    {
+      "sfx": "whoosh",
+      "t": 26.0
+    },
+    {
+      "sfx": "whoosh",
+      "t": 33.0
+    },
+    {
+      "sfx": "chime",
+      "t": 37.2
+    }
+  ],
+  "problems": []
+}

@@ -1,0 +1,13 @@
+{
+  "name": "which-bin-promo-recorder",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Playwright capture for the promo's live-app beat. Needs LIVE_WEB_URL. Writes promo/raw and promo/cursor-path.json.",
+  "scripts": {
+    "record": "node record.mjs"
+  },
+  "dependencies": {
+    "playwright": "^1.65.2"
+  }
+}

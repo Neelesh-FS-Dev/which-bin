@@ -1,0 +1,97 @@
+{
+  "_note": "Single source for the English, captions-only promo. timeline.py reads the holds, captions.py reads the caption text, Remotion reads both through build outputs. Every text item lists the facts.json IDs that support it. Change text here, then re-run the build.",
+  "language": "en",
+  "voice_mode": "neural",
+  "voice": {"name": "en-US-AndrewMultilingualNeural", "rate": "-5%"},
+  "target_s": 40,
+  "fps": 30,
+  "core_message": "Which Bin answers only from rules a reviewer has approved. If there is no approved rule, it says we don't know, and it does not guess.",
+  "hook": "Which bin does it go in? The answer depends on where you live.",
+  "beats": [
+    {
+      "id": "b1_logo",
+      "hold_s": 3.0,
+      "headline": "Which Bin",
+      "caption": "Which Bin.",
+      "facts": ["F17"]
+    },
+    {
+      "id": "b2_hook",
+      "hold_s": 4.0,
+      "headline": "Which bin does it go in?",
+      "caption": "Which bin does it go in? It depends on where you live.",
+      "facts": ["F01"]
+    },
+    {
+      "id": "b3_live",
+      "hold_s": 19.0,
+      "flows": [
+        {
+          "id": "A",
+          "title": "Search: tin",
+          "caption": "Search \"tin\". The answer: Green recycling bin.",
+          "planned_start_s": 0.0,
+          "facts": ["F07", "F24"]
+        },
+        {
+          "id": "B",
+          "title": "Offline: same answer",
+          "caption": "Offline? Same answer, from rules on your phone.",
+          "planned_start_s": 5.6,
+          "facts": ["F04", "F05", "F24"]
+        },
+        {
+          "id": "C",
+          "title": "Unknown item: no guess",
+          "caption": "Unknown item? It says it does not know. It does not guess.",
+          "planned_start_s": 10.2,
+          "facts": ["F02", "F08", "F24"]
+        }
+      ]
+    },
+    {
+      "id": "b4_features",
+      "hold_s": 7.0,
+      "headline": "Three things",
+      "caption": "Only approved rules. Works offline. Shows its source.",
+      "cards": [
+        {
+          "icon": "approved",
+          "title": "Approved rules",
+          "line": "Only answers a reviewer has approved.",
+          "facts": ["F02", "F03"]
+        },
+        {
+          "icon": "offline",
+          "title": "Works offline",
+          "line": "Your council's rules are saved on the phone.",
+          "facts": ["F04"]
+        },
+        {
+          "icon": "source",
+          "title": "Shows its source",
+          "line": "Each answer shows its source and check date.",
+          "facts": ["F06"]
+        }
+      ],
+      "facts": ["F02", "F04", "F06"]
+    },
+    {
+      "id": "b5_built",
+      "hold_s": 4.0,
+      "headline": "Built with",
+      "caption": "Built with Expo and FastAPI.",
+      "chips": ["Expo SDK 58", "React Native 0.88", "FastAPI", "PostgreSQL 16", "Redis 7"],
+      "facts": ["F13", "F14", "F15"]
+    },
+    {
+      "id": "b6_cta",
+      "hold_s": 3.0,
+      "headline": "Which Bin",
+      "caption": "Try the app. Read the code.",
+      "links": {"app_label": "Live app", "repo_label": "Code"},
+      "facts": ["F12", "F16"],
+      "blocked_by": ["B1", "B2"]
+    }
+  ]
+}

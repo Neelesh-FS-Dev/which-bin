@@ -1,0 +1,36 @@
+1
+00:00:00,300 --> 00:00:02,367
+Which Bin.
+
+2
+00:00:03,300 --> 00:00:06,675
+Which bin does it go in?
+It depends on where you live.
+
+3
+00:00:07,300 --> 00:00:11,267
+Search "tin".
+The answer: Green recycling bin.
+
+4
+00:00:16,567 --> 00:00:20,586
+Offline? Same answer,
+from rules on your phone.
+
+5
+00:00:21,200 --> 00:00:25,300
+Unknown item? It says it does not know.
+It does not guess.
+
+6
+00:00:26,300 --> 00:00:30,800
+Only approved rules.
+Works offline. Shows its source.
+
+7
+00:00:33,300 --> 00:00:36,133
+Built with Expo and FastAPI.
+
+8
+00:00:37,300 --> 00:00:39,667
+Try the app. Read the code.

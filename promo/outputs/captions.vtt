@@ -1,0 +1,38 @@
+WEBVTT
+
+b1_logo
+00:00:00.300 --> 00:00:02.367
+Which Bin.
+
+b2_hook
+00:00:03.300 --> 00:00:06.675
+Which bin does it go in?
+It depends on where you live.
+
+live_A
+00:00:07.300 --> 00:00:11.267
+Search "tin".
+The answer: Green recycling bin.
+
+live_B
+00:00:16.567 --> 00:00:20.586
+Offline? Same answer,
+from rules on your phone.
+
+live_C
+00:00:21.200 --> 00:00:25.300
+Unknown item? It says it does not know.
+It does not guess.
+
+b4_features
+00:00:26.300 --> 00:00:30.800
+Only approved rules.
+Works offline. Shows its source.
+
+b5_built
+00:00:33.300 --> 00:00:36.133
+Built with Expo and FastAPI.
+
+b6_cta
+00:00:37.300 --> 00:00:39.667
+Try the app. Read the code.

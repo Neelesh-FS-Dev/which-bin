@@ -7,3 +7,23 @@ __pycache__/
 .ruff_cache/
 .coverage
 node_modules/
+
+# macOS
+.DS_Store
+
+# Redis dump from local dev
+dump.rdb
+
+# Promo: rendered video files and regenerable production data.
+# The MP4s are deliberately NOT committed: this repo is public, and the videos show
+# Guildford rule content that is not cleared for publication (docs/licensing.md).
+promo/outputs/*.mp4
+promo/outputs/_work/
+promo/audio/
+promo/sfx/*.wav
+promo/sfx/src/
+promo/build/web/
+promo/build/*.log
+promo/raw/
+promo/cursor-path.json
+promo/remotion/public/raw/

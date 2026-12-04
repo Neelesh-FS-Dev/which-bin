@@ -1,0 +1,488 @@
+{
+  "generated_on": "2026-12-04",
+  "purpose": "Every claim used in the promo script, captions, cards, thumbnail and LinkedIn post must appear here with a source. Sources are repo file paths (line numbers from the working tree on 2026-12-04) or command output.",
+  "app": {
+    "name": "Which Bin",
+    "one_line": "Tell it an item, or scan a barcode, and it says which bin to use where you live.",
+    "sources": [
+      "README.md:3"
+    ]
+  },
+  "core_message": {
+    "text": "Which Bin answers only from rules a reviewer has approved. If there is no approved rule, it says 'we don't know' and does not guess.",
+    "sources": [
+      "README.md:3"
+    ]
+  },
+  "hook_line": {
+    "english": "Which bin does it go in? The answer depends on where you live.",
+    "basis": [
+      "F01 (answer depends on where the user lives)",
+      "README.md:3"
+    ]
+  },
+  "facts": [
+    {
+      "id": "F01",
+      "claim": "The user types an item or scans a barcode, and the app says which bin to use where they live.",
+      "sources": [
+        "README.md:3"
+      ]
+    },
+    {
+      "id": "F02",
+      "claim": "Answers come only from rules a reviewer has approved. With no approved rule, the app says it does not know and does not guess.",
+      "sources": [
+        "README.md:3",
+        "mobile/src/app/search.tsx:116 ('We don't know this one yet')"
+      ]
+    },
+    {
+      "id": "F03",
+      "claim": "Rules are versioned. An import creates a pending_review version, a different person must approve it, and only approved versions are served.",
+      "sources": [
+        "README.md:59"
+      ]
+    },
+    {
+      "id": "F04",
+      "claim": "The app works offline for the council the user chose. Rules for that council are saved on the phone.",
+      "sources": [
+        "README.md:6",
+        "mobile/src/app/onboarding.tsx:74 ('Rules for it are saved to your phone, so the answers still work offline.')"
+      ]
+    },
+    {
+      "id": "F05",
+      "claim": "When the API is unreachable, search answers from the on-device catalogue and shows a banner.",
+      "sources": [
+        "mobile/src/app/search.tsx:49-55 (fallback to loadCatalogue and offlineSearch)",
+        "mobile/src/app/search.tsx:98 ('You’re offline. Answers come from the rules saved for your council.')",
+        "mobile/e2e/maestro/offline-search.yaml"
+      ]
+    },
+    {
+      "id": "F06",
+      "claim": "Every result shows its source, the date it was checked, and a confidence level.",
+      "sources": [
+        "mobile/src/components/SourceFooter.tsx:19-25",
+        "README.md (section 'Data licensing and attribution': 'Every answer shows its source, the date it was checked, and its confidence')"
+      ]
+    },
+    {
+      "id": "F07",
+      "claim": "For the query 'tin' in Guildford, the app shows 'Green recycling bin' for 'Tins, cans and cartons', with the preparation step 'Empty it.'",
+      "sources": [
+        "data/regions/guildford.json:20 (bin label 'Green recycling bin')",
+        "data/regions/guildford.json:42 (metal-can rule, 'Empty it.', source_excerpt 'Empty tins, cans and cartons')",
+        "mobile/e2e/maestro/first-run-search.yaml (asserts 'Green recycling bin' and 'Before you put it in')"
+      ]
+    },
+    {
+      "id": "F08",
+      "claim": "For an unknown query ('xyzzy' in the test), the app shows no bin, says it does not know the item, and offers 'Tell us about it'.",
+      "sources": [
+        "mobile/e2e/maestro/unknown-and-report.yaml (assertNotVisible 'Green recycling bin')",
+        "mobile/src/app/search.tsx:116-122"
+      ]
+    },
+    {
+      "id": "F09",
+      "claim": "A report goes to a reviewer. Reports never change a rule directly.",
+      "sources": [
+        "mobile/src/app/report.tsx:21 ('Reports never change a rule. A reviewer reads them')"
+      ]
+    },
+    {
+      "id": "F10",
+      "claim": "The camera is used only to read barcodes. Photos are not taken or stored.",
+      "sources": [
+        "mobile/app.json:13 (NSCameraUsageDescription)"
+      ]
+    },
+    {
+      "id": "F11",
+      "claim": "Location is used once, on the phone, to suggest a council. It is not stored or sent to the service.",
+      "sources": [
+        "mobile/app.json:14 (NSLocationWhenInUseUsageDescription)",
+        "mobile/src/app/onboarding.tsx:13 (comment)"
+      ]
+    },
+    {
+      "id": "F12",
+      "claim": "No sign-in is needed for search, scan or results.",
+      "sources": [
+        "docs/adr/0004-no-account.md:9"
+      ]
+    },
+    {
+      "id": "F13",
+      "claim": "The mobile app is built with Expo SDK 58 and React Native 0.88.1, using expo-router and expo-sqlite.",
+      "sources": [
+        "README.md (Setup > Mobile: 'which Expo SDK 58 needs')",
+        "mobile/package.json:9 (expo ~58.1.1)",
+        "mobile/package.json:23 (react-native 0.88.1)",
+        "mobile/package.json:18-19 (expo-router, expo-sqlite)"
+      ]
+    },
+    {
+      "id": "F14",
+      "claim": "The backend is FastAPI on Python 3.12 or later, using SQLAlchemy and Redis.",
+      "sources": [
+        "backend/pyproject.toml:14 (fastapi>=0.115)",
+        "backend/pyproject.toml:17 (sqlalchemy>=2.0.30)",
+        "backend/pyproject.toml:20 (redis>=5.0)",
+        "backend/pyproject.toml (requires-python >=3.12)",
+        "README.md (Setup > Backend: 'Requires Python 3.12+')"
+      ]
+    },
+    {
+      "id": "F15",
+      "claim": "The data stores are PostgreSQL 16 and Redis 7.",
+      "sources": [
+        "docker-compose.yml:4 (image: postgres:16)",
+        "docker-compose.yml:17 (image: redis:7)"
+      ]
+    },
+    {
+      "id": "F16",
+      "claim": "The source code is public on GitHub.",
+      "sources": [
+        "README.md:14 (https://github.com/Neelesh-FS-Dev/which-bin, public, main)"
+      ]
+    },
+    {
+      "id": "F17",
+      "claim": "The app's name is 'Which Bin'. Its icon is mobile/assets/icon.png (1024 x 1024).",
+      "sources": [
+        "mobile/app.json:3 (name 'Which Bin')",
+        "mobile/app.json:7 (icon ./assets/icon.png)",
+        "command: sips -g pixelWidth -g pixelHeight mobile/assets/icon.png -> 1024 x 1024"
+      ]
+    },
+    {
+      "id": "F18",
+      "claim": "The brand colours are a deep green primary (#0B5D3B), a blue focus ring (#1D4ED8), and neutral backgrounds (#FFFFFF, #F3F6F4) with dark text (#14201B).",
+      "sources": [
+        "design/tokens.json color.light.primary (#0B5D3B)",
+        "design/tokens.json color.light.focusRing (#1D4ED8)",
+        "design/tokens.json color.light.background / surface / text"
+      ]
+    },
+    {
+      "id": "F19",
+      "claim": "The app's type uses the platform system font. The tokens bundle no font file.",
+      "sources": [
+        "design/tokens.json typography.family.sans = 'System'"
+      ],
+      "note": "The video uses Inter (free, OFL) for Roman text because a platform system font cannot be bundled into a rendered video. This is a deliberate deviation from the token."
+    },
+    {
+      "id": "F20",
+      "claim": "Only one council is in the data today: Guildford Borough Council, with postcode districts GU1 to GU5 as a seed list.",
+      "sources": [
+        "command: ls data/regions -> guildford.json",
+        "data/regions/guildford.json (postcode_districts GU1-GU5, coverage_note 'Seed coverage only')"
+      ]
+    },
+    {
+      "id": "F21",
+      "claim": "The Guildford council data is not yet cleared for public release. Its licence is 'unverified' and the council's website does not grant reuse.",
+      "sources": [
+        "data/regions/guildford.json:14 ('licence': 'unverified')",
+        "docs/licensing.md section 1 ('BLOCKER (still open)')",
+        "README.md Open items 1 ('blocks publication')"
+      ],
+      "note": "Blocks the public CTA and any public link to the Guildford rules. See the blockers list."
+    },
+    {
+      "id": "F22",
+      "claim": "Barcode lookups use Open Food Facts data, licensed ODbL, with attribution required on screens that show product data.",
+      "sources": [
+        "README.md (Architecture diagram: OFF API)",
+        "docs/licensing.md section 2"
+      ],
+      "note": "Not shown in the three live flows. Do not show product screens in the video without the attribution line."
+    },
+    {
+      "id": "F23",
+      "claim": "The repository has 4 commits on main. The latest is 1b3803e.",
+      "sources": [
+        "command: git log --oneline -30 -> 4 commits (9ed5188, 4d99177, 5748154, 1b3803e)"
+      ]
+    },
+    {
+      "id": "F24",
+      "claim": "The three flows in the live demo are the same flows the repo's Maestro specs check on the iOS simulator: first run and search, offline search, and unknown and report.",
+      "sources": [
+        "README.md (Test results: 'Maestro, iOS simulator: Three flows pass')",
+        "mobile/e2e/maestro/first-run-search.yaml",
+        "mobile/e2e/maestro/offline-search.yaml",
+        "mobile/e2e/maestro/unknown-and-report.yaml"
+      ],
+      "note": "The web recording in this promo runs the same screens on Chromium at 390x844. It is not a device or simulator recording."
+    }
+  ],
+  "not_claimed": [
+    "No app-store listing, user count, downloads, reviews, awards or testimonials exist in the repo. None are used.",
+    "No performance numbers are used. The load test in the README was run on a local Colima VM and is not a production measurement.",
+    "No CI status is claimed. The README says the backend CI job currently fails at the pytest step.",
+    "No test counts are used. They are recorded in the README but are not needed for the story.",
+    "No claim that the app runs on Android. The README says the Maestro flows were run only on iOS.",
+    "No claim that the app is published. The bundle ID and API URLs in app.json and eas.json are placeholders (com.example.whichbin, example.org).",
+    "No claim that Guildford rules are approved for public use. See F21."
+  ],
+  "blockers": [
+    {
+      "id": "B1",
+      "what": "LIVE_WEB_URL is not provided. The repo has no deployed web build and no URL. The earlier walkthrough project used a local Expo web export at http://127.0.0.1:8765/, which is not running now.",
+      "blocks": [
+        "Step 4 recording",
+        "Live app beat (7-26 s)",
+        "CTA app link",
+        "Final renders",
+        "linkedin-post app link"
+      ]
+    },
+    {
+      "id": "B2",
+      "what": "Public release of the Guildford rules (F21). The CTA and the live demo would show these rules publicly.",
+      "blocks": [
+        "Publishing the CTA or the LinkedIn post that links the app"
+      ]
+    }
+  ],
+  "git_sources_checked": [
+    "git log --oneline -30",
+    "git status --short (dump.rdb untracked; not touched)"
+  ],
+  "script_claim_map": [
+    {
+      "where": "core message",
+      "text": "Which Bin answers only from rules a reviewer has approved. If there is no approved rule, it says we don't know, and it does not guess.",
+      "facts": [
+        "F02"
+      ]
+    },
+    {
+      "where": "hook (voice and hook headline)",
+      "text": "Which bin does it go in? The answer depends on where you live.",
+      "facts": [
+        "F01"
+      ]
+    },
+    {
+      "where": "b1_logo headline",
+      "text": "Which Bin",
+      "facts": [
+        "F17"
+      ]
+    },
+    {
+      "where": "b1_logo narration and caption",
+      "text": "Which Bin.",
+      "facts": [
+        "F17"
+      ]
+    },
+    {
+      "where": "b2_hook headline",
+      "text": "Which bin does it go in?",
+      "facts": [
+        "F01"
+      ]
+    },
+    {
+      "where": "b2_hook narration and caption",
+      "text": "Which bin does it go in? It depends on where you live.",
+      "facts": [
+        "F01"
+      ]
+    },
+    {
+      "where": "live flow A headline",
+      "text": "Search: tin",
+      "facts": [
+        "F07",
+        "F24"
+      ]
+    },
+    {
+      "where": "live flow A narration and caption",
+      "text": "Search \"tin\". The answer: Green recycling bin.",
+      "facts": [
+        "F07",
+        "F24"
+      ]
+    },
+    {
+      "where": "live flow B headline",
+      "text": "Offline: same answer",
+      "facts": [
+        "F04",
+        "F05",
+        "F24"
+      ]
+    },
+    {
+      "where": "live flow B narration and caption",
+      "text": "Offline? Same answer, from rules on your phone.",
+      "facts": [
+        "F04",
+        "F05",
+        "F24"
+      ]
+    },
+    {
+      "where": "live flow C headline",
+      "text": "Unknown item: no guess",
+      "facts": [
+        "F02",
+        "F08",
+        "F24"
+      ]
+    },
+    {
+      "where": "live flow C narration and caption",
+      "text": "Unknown item? It says it does not know. It does not guess.",
+      "facts": [
+        "F02",
+        "F08",
+        "F24"
+      ]
+    },
+    {
+      "where": "b4_features headline",
+      "text": "Three things",
+      "facts": [
+        "F02",
+        "F04",
+        "F06"
+      ]
+    },
+    {
+      "where": "b4_features narration and caption",
+      "text": "Only approved rules. Works offline. Shows its source.",
+      "facts": [
+        "F02",
+        "F04",
+        "F06"
+      ]
+    },
+    {
+      "where": "b4_features card Approved rules",
+      "text": "Only answers a reviewer has approved.",
+      "facts": [
+        "F02",
+        "F03"
+      ]
+    },
+    {
+      "where": "b4_features card Works offline",
+      "text": "Your council's rules are saved on the phone.",
+      "facts": [
+        "F04"
+      ]
+    },
+    {
+      "where": "b4_features card Shows its source",
+      "text": "Each answer shows its source and check date.",
+      "facts": [
+        "F06"
+      ]
+    },
+    {
+      "where": "b5_built headline",
+      "text": "Built with",
+      "facts": [
+        "F13",
+        "F14",
+        "F15"
+      ]
+    },
+    {
+      "where": "b5_built narration and caption",
+      "text": "Built with Expo and FastAPI.",
+      "facts": [
+        "F13",
+        "F14",
+        "F15"
+      ]
+    },
+    {
+      "where": "b5_built chip",
+      "text": "Expo SDK 58",
+      "facts": [
+        "F13",
+        "F14",
+        "F15"
+      ]
+    },
+    {
+      "where": "b5_built chip",
+      "text": "React Native 0.88",
+      "facts": [
+        "F13",
+        "F14",
+        "F15"
+      ]
+    },
+    {
+      "where": "b5_built chip",
+      "text": "FastAPI",
+      "facts": [
+        "F13",
+        "F14",
+        "F15"
+      ]
+    },
+    {
+      "where": "b5_built chip",
+      "text": "PostgreSQL 16",
+      "facts": [
+        "F13",
+        "F14",
+        "F15"
+      ]
+    },
+    {
+      "where": "b5_built chip",
+      "text": "Redis 7",
+      "facts": [
+        "F13",
+        "F14",
+        "F15"
+      ]
+    },
+    {
+      "where": "b6_cta headline",
+      "text": "Which Bin",
+      "facts": [
+        "F12",
+        "F16"
+      ]
+    },
+    {
+      "where": "b6_cta narration and caption",
+      "text": "Try the app. Read the code.",
+      "facts": [
+        "F12",
+        "F16"
+      ]
+    },
+    {
+      "where": "end card code link",
+      "text": "github.com/Neelesh-FS-Dev/which-bin",
+      "facts": [
+        "F16"
+      ]
+    },
+    {
+      "where": "end card app link",
+      "text": "[app link: not set, blocked by B1]",
+      "facts": [
+        "F12"
+      ]
+    }
+  ]
+}

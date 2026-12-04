@@ -1,0 +1,8 @@
+# generated or local-only build files
+.venv/
+node_modules/
+outputs/_work/
+raw/_capture/
+remotion/public/raw/
+remotion/src/data/
+*.bak
