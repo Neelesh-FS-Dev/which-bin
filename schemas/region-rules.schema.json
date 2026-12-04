@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://which-bin.invalid/schemas/region-rules.schema.json",
+  "title": "Which Bin region rules file",
+  "description": "One file per council. Validated by `which_bin.ingest validate` before any row is imported. Rows are imported as pending_review and only become visible after a named reviewer approves them.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "region", "bins", "rules"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "region": {"$ref": "#/$defs/region"},
+    "bins": {"type": "array", "minItems": 1, "maxItems": 10, "items": {"$ref": "#/$defs/bin"}, "uniqueItems": true},
+    "bin_notes": {
+      "type": "object",
+      "additionalProperties": {"type": "array", "maxItems": 10, "items": {"$ref": "#/$defs/note"}}
+    },
+    "rules": {"type": "array", "maxItems": 2000, "items": {"$ref": "#/$defs/rule"}}
+  },
+  "$defs": {
+    "bin_category": {
+      "enum": ["recycling", "general_waste", "food_waste", "garden_waste", "special_drop_off", "not_accepted"]
+    },
+    "region": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "country", "postcode_districts", "source"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-z][a-z0-9-]{1,39}$"},
+        "name": {"type": "string", "minLength": 3, "maxLength": 120},
+        "country": {"const": "GB"},
+        "postcode_districts": {"type": "array", "minItems": 1, "maxItems": 500, "uniqueItems": true, "items": {"type": "string", "pattern": "^[A-Z]{1,2}[0-9][A-Z0-9]?$"}},
+        "coverage_note": {"type": "string", "maxLength": 500},
+        "allowed_source_hosts": {"type": "array", "minItems": 1, "items": {"type": "string", "format": "hostname"}},
+        "source": {"$ref": "#/$defs/source"}
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "url", "source_type", "licence", "retrieved_on"],
+      "properties": {
+        "name": {"type": "string", "minLength": 3, "maxLength": 200},
+        "url": {"type": "string", "pattern": "^https://"},
+        "source_type": {"enum": ["official_council_dataset", "council_website", "national_guidance", "maintainer_check"]},
+        "licence": {"type": "string", "maxLength": 120},
+        "licence_note": {"type": "string", "maxLength": 1000},
+        "retrieved_on": {"type": "string", "format": "date"}
+      }
+    },
+    "bin": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["category", "label", "icon"],
+      "properties": {
+        "category": {"$ref": "#/$defs/bin_category"},
+        "label": {"type": "string", "minLength": 3, "maxLength": 80},
+        "icon": {"enum": ["recycle", "trash", "leaf", "tree", "pin", "ban"]},
+        "colour_name": {"type": ["string", "null"], "maxLength": 30}
+      }
+    },
+    "note": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["text", "source_excerpt"],
+      "properties": {
+        "text": {"type": "string", "minLength": 5, "maxLength": 400},
+        "source_excerpt": {"type": "string", "minLength": 3, "maxLength": 400}
+      }
+    },
+    "rule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["item_id", "bin_category", "preparation_steps", "basis", "source_excerpt"],
+      "properties": {
+        "item_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]{1,79}$"},
+        "bin_category": {"$ref": "#/$defs/bin_category"},
+        "preparation_steps": {"type": "array", "maxItems": 5, "items": {"type": "string", "minLength": 3, "maxLength": 240}},
+        "basis": {"enum": ["explicit", "implied"], "description": "explicit: the source names this item and bin. implied: derived from a general rule or a 'not accepted' list; always reviewed before approval."},
+        "source_excerpt": {"type": "string", "minLength": 3, "maxLength": 400, "description": "Text from the source that supports this row. Required so a reviewer can check the row against the source."},
+        "notes": {"type": ["string", "null"], "maxLength": 400}
+      }
+    }
+  }
+}

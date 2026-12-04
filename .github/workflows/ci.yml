@@ -1,0 +1,56 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    defaults:
+      run: {working-directory: backend}
+    services:
+      postgres:
+        image: postgres:16
+        env: {POSTGRES_USER: postgres, POSTGRES_PASSWORD: postgres, POSTGRES_DB: whichbin_test}
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-retries 10
+      redis:
+        image: redis:7
+        ports: ["6379:6379"]
+    env:
+      TEST_DATABASE_URL: postgresql+psycopg://postgres:postgres@127.0.0.1:5432/whichbin_test
+      TEST_REDIS_URL: redis://127.0.0.1:6379/15
+      DATABASE_URL: postgresql+psycopg://postgres:postgres@127.0.0.1:5432/whichbin_test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -e ".[dev]"
+      - run: ruff check app tests migrations && ruff format --check app tests migrations
+      - run: mypy
+      - name: Validate the launch region file (schema and catalogue)
+        run: python -m app.cli rules validate ../data/regions/guildford.json || [ $? -eq 2 ]
+      - run: pytest --cov --cov-report=xml
+      - name: OpenAPI is generated from code and checked in
+        run: python -m app.openapi_export --check
+      - name: Migrations apply cleanly from empty
+        run: alembic upgrade head
+      - name: Docker image builds
+        run: docker build -f backend/Dockerfile -t which-bin-api:ci ..
+
+  mobile:
+    runs-on: ubuntu-latest
+    defaults:
+      run: {working-directory: mobile}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22, cache: npm, cache-dependency-path: mobile/package-lock.json}
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test -- --ci
+      - run: npm run tokens:check

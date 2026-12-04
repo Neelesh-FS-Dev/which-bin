@@ -1,0 +1,408 @@
+openapi: 3.1.0
+info:
+  title: Which Bin API
+  version: 1.0.0
+  description: |
+    Versioned under /v1. No accounts. Every result carries its rule source, the date it was last verified, and a confidence label.
+    Errors use application/problem+json (RFC 9457). Every response echoes X-Request-ID.
+servers:
+  - url: https://api.which-bin.invalid/v1
+paths:
+  /health:
+    get:
+      operationId: getHealth
+      summary: Liveness. Process is up.
+      responses:
+        "200": {description: OK, content: {application/json: {schema: {$ref: "#/components/schemas/Health"}}}}
+  /ready:
+    get:
+      operationId: getReady
+      summary: Readiness. Database and Redis reachable, rules loaded.
+      responses:
+        "200": {description: Ready, content: {application/json: {schema: {$ref: "#/components/schemas/Health"}}}}
+        "503": {description: Not ready (database unavailable), content: {application/json: {schema: {$ref: "#/components/schemas/Health"}}}}
+  /regions:
+    get:
+      operationId: listRegions
+      summary: Councils with published rules, with bin definitions and sources.
+      responses:
+        "200":
+          description: Regions
+          headers: {Cache-Control: {schema: {type: string}}}
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [regions]
+                properties:
+                  regions: {type: array, items: {$ref: "#/components/schemas/Region"}}
+  /regions/lookup:
+    get:
+      operationId: lookupRegion
+      summary: Resolve a UK postcode to a council. Only the outward code is used. The full postcode is not stored or logged.
+      parameters:
+        - name: postcode
+          in: query
+          required: true
+          schema: {type: string, maxLength: 10, examples: ["GU1 3AA"]}
+      responses:
+        "200":
+          description: Region(s) covering the postcode district
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [postcode_district, regions]
+                properties:
+                  postcode_district: {type: string, examples: ["GU1"]}
+                  regions: {type: array, items: {$ref: "#/components/schemas/Region"}}
+        "400": {$ref: "#/components/responses/Problem"}
+        "404": {$ref: "#/components/responses/Problem"}
+  /search:
+    get:
+      operationId: search
+      summary: Match free text to items and return grouped bin answers for a region. Returns candidates, not a guess, when matching is ambiguous.
+      parameters:
+        - {name: q, in: query, required: true, schema: {type: string, minLength: 1, maxLength: 100}}
+        - {name: region_id, in: query, required: true, schema: {type: string}}
+        - {name: limit, in: query, schema: {type: integer, minimum: 1, maximum: 20, default: 10}}
+      responses:
+        "200":
+          description: Search result
+          headers:
+            Cache-Control: {schema: {type: string}}
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/SearchResponse"}
+        "400": {$ref: "#/components/responses/Problem"}
+        "404": {$ref: "#/components/responses/Problem"}
+        "429": {$ref: "#/components/responses/Problem"}
+  /autocomplete:
+    get:
+      operationId: autocomplete
+      summary: Prefix and fuzzy suggestions for the search field. Served from the in-memory index.
+      parameters:
+        - {name: q, in: query, required: true, schema: {type: string, minLength: 1, maxLength: 100}}
+        - {name: region_id, in: query, required: true, schema: {type: string}}
+        - {name: limit, in: query, schema: {type: integer, minimum: 1, maximum: 10, default: 8}}
+      responses:
+        "200":
+          description: Suggestions
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [suggestions]
+                properties:
+                  suggestions:
+                    type: array
+                    items:
+                      type: object
+                      required: [item_id, name, matched_alias]
+                      properties:
+                        item_id: {type: string}
+                        name: {type: string}
+                        matched_alias: {type: string}
+  /regions/{region_id}/catalogue:
+    get:
+      operationId: getRegionCatalogue
+      summary: Bulk download for offline use. Items with aliases, and every approved rule for the region. Supports ETag and If-None-Match.
+      parameters:
+        - {name: region_id, in: path, required: true, schema: {type: string}}
+        - {name: If-None-Match, in: header, required: false, schema: {type: string}}
+      responses:
+        "200":
+          description: Catalogue
+          headers:
+            ETag: {schema: {type: string, example: '"rules-12-guildford"'}}
+            Cache-Control: {schema: {type: string}}
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/RegionCatalogue"}
+        "304": {description: Not modified; the cached copy is current}
+        "404": {$ref: "#/components/responses/Problem"}
+  /items/{item_id}:
+    get:
+      operationId: getItem
+      summary: One item with its rule for a region.
+      parameters:
+        - {name: item_id, in: path, required: true, schema: {type: string}}
+        - {name: region_id, in: query, required: true, schema: {type: string}}
+      responses:
+        "200":
+          description: Item and rule (rule is null when no approved rule exists)
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/ItemDetail"}
+        "404": {$ref: "#/components/responses/Problem"}
+  /rules/{rule_id}/versions/{version}:
+    get:
+      operationId: getRuleVersion
+      summary: An immutable snapshot of one approved rule version. Used by the app to re-open a past result exactly as it was shown.
+      parameters:
+        - {name: rule_id, in: path, required: true, schema: {type: string}}
+        - {name: version, in: path, required: true, schema: {type: integer, minimum: 1}}
+      responses:
+        "200":
+          description: Rule version
+          headers:
+            Cache-Control: {schema: {type: string, example: "public, max-age=31536000, immutable"}}
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/RuleView"}
+        "404": {$ref: "#/components/responses/Problem"}
+  /products/{barcode}:
+    get:
+      operationId: getProduct
+      summary: Barcode lookup via Open Food Facts, mapped to an item for the region. Returns candidates when the product name is ambiguous.
+      parameters:
+        - {name: barcode, in: path, required: true, schema: {type: string, pattern: "^[0-9]{8,14}$"}}
+        - {name: region_id, in: query, required: true, schema: {type: string}}
+      responses:
+        "200":
+          description: Product outcome
+          headers:
+            Cache-Control: {schema: {type: string}}
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/ProductResponse"}
+        "400": {$ref: "#/components/responses/Problem"}
+        "429": {$ref: "#/components/responses/Problem"}
+        "503": {description: Open Food Facts unavailable, content: {application/problem+json: {schema: {$ref: "#/components/schemas/Problem"}}}}
+  /reports/challenge:
+    post:
+      operationId: createReportChallenge
+      summary: Issue a single-use proof-of-work challenge for the report form.
+      responses:
+        "201":
+          description: Challenge
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/Challenge"}
+        "429": {$ref: "#/components/responses/Problem"}
+  /reports:
+    post:
+      operationId: createReport
+      summary: File a report that a result is wrong or a gap exists. Goes to the review queue. Never changes a rule.
+      parameters:
+        - {name: X-Device-Id, in: header, required: true, schema: {type: string, format: uuid}}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: "#/components/schemas/ReportCreate"}
+      responses:
+        "201":
+          description: Received
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/ReportReceipt"}
+        "400": {$ref: "#/components/responses/Problem"}
+        "403": {$ref: "#/components/responses/Problem"}
+        "429": {$ref: "#/components/responses/Problem"}
+components:
+  responses:
+    Problem:
+      description: Error (application/problem+json)
+      content:
+        application/problem+json:
+          schema: {$ref: "#/components/schemas/Problem"}
+  schemas:
+    Problem:
+      type: object
+      required: [type, title, status, request_id]
+      properties:
+        type: {type: string, format: uri-reference}
+        title: {type: string}
+        status: {type: integer}
+        detail: {type: string}
+        request_id: {type: string}
+    Health:
+      type: object
+      required: [status]
+      properties:
+        status: {type: string, enum: [ok, degraded, unavailable]}
+        checks: {type: object, additionalProperties: {type: string}}
+    Source:
+      type: object
+      required: [name, url, source_type, licence]
+      properties:
+        name: {type: string}
+        url: {type: string, format: uri}
+        source_type: {type: string, enum: [official_council_dataset, council_website, national_guidance, maintainer_check]}
+        licence: {type: string, description: "The licence the source is published under. 'unverified' means reuse rights are not confirmed; do not publish."}
+    Region:
+      type: object
+      required: [id, name, country, postcode_districts, bins, bin_notes, sources]
+      properties:
+        id: {type: string}
+        name: {type: string}
+        country: {type: string, const: GB}
+        postcode_districts: {type: array, items: {type: string}}
+        coverage_note: {type: string}
+        bins: {type: array, items: {$ref: "#/components/schemas/BinDefinition"}}
+        bin_notes: {type: object, additionalProperties: {type: array, items: {$ref: "#/components/schemas/Note"}}}
+        sources: {type: array, items: {$ref: "#/components/schemas/Source"}}
+    BinDefinition:
+      type: object
+      required: [category, label, icon]
+      properties:
+        category: {$ref: "#/components/schemas/BinCategory"}
+        label: {type: string}
+        icon: {type: string, enum: [recycle, trash, leaf, tree, pin, ban]}
+        colour_name: {type: [string, "null"]}
+    BinCategory:
+      type: string
+      enum: [recycling, general_waste, food_waste, garden_waste, special_drop_off, not_accepted]
+    Note:
+      type: object
+      required: [text, source_excerpt]
+      properties:
+        text: {type: string}
+        source_excerpt: {type: string}
+    Confidence:
+      type: string
+      enum: [high, medium, low]
+      description: Derived from source_type. official_council_dataset=high; council_website=medium; national_guidance=medium; maintainer_check=low.
+    RuleView:
+      type: object
+      required: [rule_id, version, region_id, item_id, bin_category, bin_label, icon, preparation_steps, basis, source, source_excerpt, verified_on, confidence, status]
+      properties:
+        rule_id: {type: string}
+        version: {type: integer, minimum: 1}
+        region_id: {type: string}
+        item_id: {type: string}
+        bin_category: {$ref: "#/components/schemas/BinCategory"}
+        bin_label: {type: string}
+        icon: {type: string}
+        preparation_steps: {type: array, items: {type: string}}
+        basis: {type: string, enum: [explicit, implied]}
+        notes: {type: [string, "null"]}
+        source: {$ref: "#/components/schemas/Source"}
+        source_excerpt: {type: string}
+        verified_on: {type: string, format: date}
+        confidence: {$ref: "#/components/schemas/Confidence"}
+        status: {type: string, enum: [approved, retired], description: "Only approved versions are served in search. Retired versions remain readable by version number."}
+        approved_at: {type: string, format: date-time}
+    CatalogueItem:
+      type: object
+      required: [id, name, material, aliases]
+      properties:
+        id: {type: string}
+        name: {type: string}
+        material: {type: string}
+        aliases: {type: array, items: {type: string}, description: "Normalised aliases. The device must normalise queries the same way (see docs/matching.md)."}
+    RegionCatalogue:
+      type: object
+      required: [region_id, rules_revision, generated_at, items, rules]
+      properties:
+        region_id: {type: string}
+        rules_revision: {type: integer, minimum: 0}
+        generated_at: {type: string, format: date-time}
+        items: {type: array, items: {$ref: "#/components/schemas/CatalogueItem"}}
+        rules: {type: array, items: {$ref: "#/components/schemas/RuleView"}}
+    ItemSummary:
+      type: object
+      required: [id, name, material]
+      properties:
+        id: {type: string}
+        name: {type: string}
+        material: {type: string}
+    UnknownInfo:
+      type: object
+      required: [reason, searched, next_steps]
+      properties:
+        reason: {type: string, enum: [no_item_match, item_known_no_rule]}
+        searched: {type: string}
+        region_id: {type: string}
+        next_steps:
+          type: array
+          items:
+            type: object
+            required: [action, label]
+            properties:
+              action: {type: string, enum: [search_council_site, contact_council, report_item]}
+              label: {type: string}
+              url: {type: [string, "null"], format: uri}
+    SearchResult:
+      type: object
+      required: [item, match, rule]
+      properties:
+        item: {$ref: "#/components/schemas/ItemSummary"}
+        match: {type: object, required: [method, score], properties: {method: {type: string, enum: [exact, synonym, ambiguous_alias, fuzzy]}, score: {type: number}, matched_alias: {type: string}}}
+        rule: {oneOf: [{$ref: "#/components/schemas/RuleView"}, {type: "null"}]}
+    SearchGroup:
+      type: object
+      required: [bin_category, label, results]
+      properties:
+        bin_category: {$ref: "#/components/schemas/BinCategory"}
+        label: {type: string}
+        results: {type: array, items: {$ref: "#/components/schemas/SearchResult"}}
+    SearchResponse:
+      type: object
+      required: [query, region_id, status, groups, candidates, unknown, as_of, cache]
+      properties:
+        query: {type: string}
+        region_id: {type: string}
+        status: {type: string, enum: [match, candidates, unknown], description: "match: one unambiguous item with a rule. candidates: the user must choose. unknown: nothing usable."}
+        groups: {type: array, items: {$ref: "#/components/schemas/SearchGroup"}}
+        candidates: {type: array, maxItems: 5, items: {$ref: "#/components/schemas/SearchResult"}, description: "Ranked candidates when status is candidates."}
+        unknown: {oneOf: [{$ref: "#/components/schemas/UnknownInfo"}, {type: "null"}]}
+        as_of: {type: string, format: date-time}
+        cache: {type: object, required: [hit], properties: {hit: {type: boolean}, stored_at: {type: string, format: date-time}}}
+    ItemDetail:
+      type: object
+      required: [item, rule, unknown]
+      properties:
+        item: {$ref: "#/components/schemas/ItemSummary"}
+        rule: {oneOf: [{$ref: "#/components/schemas/RuleView"}, {type: "null"}]}
+        unknown: {oneOf: [{$ref: "#/components/schemas/UnknownInfo"}, {type: "null"}]}
+    ProductResponse:
+      type: object
+      required: [status, barcode]
+      properties:
+        status: {type: string, enum: [found, ambiguous, not_found]}
+        barcode: {type: string}
+        product:
+          oneOf:
+            - type: "null"
+            - type: object
+              required: [name, brand, image_url, fetched_at]
+              properties:
+                name: {type: string}
+                brand: {type: [string, "null"]}
+                image_url: {type: [string, "null"], format: uri}
+                fetched_at: {type: string, format: date-time}
+        candidates: {type: array, maxItems: 5, items: {$ref: "#/components/schemas/SearchResult"}}
+        result: {oneOf: [{$ref: "#/components/schemas/SearchResult"}, {type: "null"}]}
+        unknown: {oneOf: [{$ref: "#/components/schemas/UnknownInfo"}, {type: "null"}]}
+        attribution: {type: string, const: "Product data from Open Food Facts (https://world.openfoodfacts.org), licensed under the ODbL."}
+    Challenge:
+      type: object
+      required: [challenge_id, nonce, difficulty_bits, expires_at]
+      properties:
+        challenge_id: {type: string}
+        nonce: {type: string}
+        difficulty_bits: {type: integer, minimum: 12, maximum: 24}
+        expires_at: {type: string, format: date-time}
+    ReportCreate:
+      type: object
+      required: [kind, region_id, challenge_id, solution]
+      additionalProperties: false
+      properties:
+        kind: {type: string, enum: [incorrect_result, unknown_item, other]}
+        region_id: {type: string}
+        query: {type: [string, "null"], maxLength: 100}
+        item_id: {type: [string, "null"]}
+        rule_version_id: {type: [string, "null"], description: "rule_id:version of the result being reported"}
+        note: {type: [string, "null"], maxLength: 500}
+        challenge_id: {type: string}
+        solution: {type: string, description: "Value whose SHA-256 with the challenge nonce has difficulty_bits leading zero bits."}
+        website: {type: [string, "null"], description: "Honeypot. Must be empty or absent. Non-empty returns 403."}
+    ReportReceipt:
+      type: object
+      required: [id]
+      properties:
+        id: {type: string, format: uuid}
+        status: {type: string, const: received}
+        message: {type: string, const: "Thanks. We've received your report. We review reports regularly, but we can't promise a specific response time."}

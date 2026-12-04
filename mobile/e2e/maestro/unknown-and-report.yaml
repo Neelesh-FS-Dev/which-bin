@@ -1,0 +1,21 @@
+# Unknown items must never show a bin. Runs on the debug build, same setup as first-run-search.yaml.
+appId: com.example.whichbin
+---
+- launchApp:
+    clearState: false
+- runFlow:
+    when:
+      visible: "Find out which bin"
+    commands:
+      - tapOn: "Choose Guildford Borough Council"
+- tapOn: "Search for an item"
+- inputText: "xyzzy"
+- pressKey: Enter
+- extendedWaitUntil:
+    visible: ".*know this one yet.*"
+    timeout: 10000
+- assertNotVisible: ".*Green recycling bin.*"
+- tapOn: "Tell us about it"
+- extendedWaitUntil:
+    visible: ".*wrong.*"
+    timeout: 10000

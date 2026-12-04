@@ -1,0 +1,106 @@
+[
+  {
+    "input": "Tins",
+    "expected": "tin"
+  },
+  {
+    "input": "tins",
+    "expected": "tin"
+  },
+  {
+    "input": "Glass bottles",
+    "expected": "glass bottle"
+  },
+  {
+    "input": "glasses",
+    "expected": "glass"
+  },
+  {
+    "input": "Aluminium foil",
+    "expected": "aluminium foil"
+  },
+  {
+    "input": "Black bin bag",
+    "expected": "black bag"
+  },
+  {
+    "input": "crisp packets",
+    "expected": "crisp packet"
+  },
+  {
+    "input": "Café au lait",
+    "expected": "cafe au lait"
+  },
+  {
+    "input": "The plastic bottles",
+    "expected": "plastic bottle"
+  },
+  {
+    "input": "batteries",
+    "expected": "battery"
+  },
+  {
+    "input": "nappies",
+    "expected": "nappy"
+  },
+  {
+    "input": "yogurt pots",
+    "expected": "yogurt pot"
+  },
+  {
+    "input": "  Kitchen   foil  ",
+    "expected": "kitchen foil"
+  },
+  {
+    "input": "Pringles tube",
+    "expected": "pringle tube"
+  },
+  {
+    "input": "bus",
+    "expected": "bus"
+  },
+  {
+    "input": "swiss roll",
+    "expected": "swiss roll"
+  },
+  {
+    "input": "cooking oil",
+    "expected": "cooking oil"
+  },
+  {
+    "input": "wrappers",
+    "expected": "wrapper"
+  },
+  {
+    "input": "eggs?",
+    "expected": "egg"
+  },
+  {
+    "input": "Heinz tin!",
+    "expected": "heinz tin"
+  },
+  {
+    "input": "ies",
+    "expected": "ies"
+  },
+  {
+    "input": "boxes",
+    "expected": "box"
+  },
+  {
+    "input": "Sauce & bottles",
+    "expected": "sauce bottle"
+  },
+  {
+    "input": "xyzzy",
+    "expected": "xyzzy"
+  },
+  {
+    "input": "bin",
+    "expected": ""
+  },
+  {
+    "input": "bags",
+    "expected": "bag"
+  }
+]

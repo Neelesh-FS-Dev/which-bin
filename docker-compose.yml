@@ -1,0 +1,46 @@
+# Local development stack: Postgres, Redis, a one-shot migration, and the API.
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: whichbin_dev
+    ports: ["5432:5432"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      retries: 10
+    volumes: [pgdata:/var/lib/postgresql/data]
+
+  redis:
+    image: redis:7
+    ports: ["6379:6379"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      retries: 10
+
+  migrate:
+    build: {context: ., dockerfile: backend/Dockerfile}
+    command: ["alembic", "upgrade", "head"]
+    environment: &app-env
+      APP_ENV: development
+      DATABASE_URL: postgresql+psycopg://postgres:postgres@db:5432/whichbin_dev
+      REDIS_URL: redis://redis:6379/0
+      DEVICE_HASH_SECRET: local-dev-secret
+      OFF_CONTACT: local-dev
+    depends_on:
+      db: {condition: service_healthy}
+
+  api:
+    build: {context: ., dockerfile: backend/Dockerfile}
+    environment:
+      <<: *app-env
+    ports: ["8000:8000"]
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+      redis: {condition: service_healthy}
+
+volumes:
+  pgdata: {}

@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "region": {
+    "id": "guildford",
+    "name": "Guildford Borough Council",
+    "country": "GB",
+    "postcode_districts": ["GU1", "GU2", "GU3", "GU4", "GU5"],
+    "coverage_note": "Seed coverage only. Confirm the postcode district list against council boundary data before public launch.",
+    "allowed_source_hosts": ["guildford.gov.uk"],
+    "source": {
+      "name": "Guildford Borough Council: Find out what goes in your bins",
+      "url": "https://guildford.gov.uk/whatgoesinmybins",
+      "source_type": "council_website",
+      "licence": "unverified",
+      "licence_note": "The council terms page did not confirm an open licence for reuse of website content. Do not publish this dataset until written reuse permission or an open licence is confirmed.",
+      "retrieved_on": "2026-12-04"
+    }
+  },
+  "bins": [
+    {"category": "recycling", "label": "Green recycling bin", "icon": "recycle", "colour_name": "green"},
+    {"category": "general_waste", "label": "Black refuse bin", "icon": "trash", "colour_name": "black"},
+    {"category": "food_waste", "label": "Food caddy (silver food bin)", "icon": "leaf", "colour_name": "silver"},
+    {"category": "garden_waste", "label": "Garden waste collection scheme", "icon": "tree", "colour_name": null},
+    {"category": "special_drop_off", "label": "Special drop-off (not in household bins)", "icon": "pin", "colour_name": null},
+    {"category": "not_accepted", "label": "Not accepted in household bins", "icon": "ban", "colour_name": null}
+  ],
+  "bin_notes": {
+    "food_waste": [
+      {"text": "Do not line the silver food bin with black bin liners. Use plastic liners, newspaper or old carrier bags, or any bag you bought food in.", "source_excerpt": "Do not line your silver food bin with black bin liners."}
+    ],
+    "recycling": [
+      {"text": "If the green bin is full, put extra recycling neatly beside it in a see-through plastic bag.", "source_excerpt": "put anything else neatly at the side of your bin in a see through plastic bag."}
+    ],
+    "general_waste": [
+      {"text": "Bins that are contaminated or too heavy will not be collected. Two-wheeled bins must not exceed 50kg; four-wheeled bins must not exceed 250kg.", "source_excerpt": "2 wheeled bins must not exceed 50kg / 4 wheeled bins must not exceed 250kg"}
+    ]
+  },
+  "rules": [
+    {"item_id": "paper-and-card", "bin_category": "recycling", "preparation_steps": [], "basis": "explicit", "source_excerpt": "Paper, card, newspapers and magazines"},
+    {"item_id": "glass-bottle-jar", "bin_category": "recycling", "preparation_steps": [], "basis": "explicit", "source_excerpt": "Glass bottles and jars"},
+    {"item_id": "plastic-bottle-tub-tray", "bin_category": "recycling", "preparation_steps": [], "basis": "explicit", "source_excerpt": "Plastic bottles, tubs, pots and trays"},
+    {"item_id": "metal-can", "bin_category": "recycling", "preparation_steps": ["Empty it."], "basis": "explicit", "source_excerpt": "Empty tins, cans and cartons"},
+    {"item_id": "aerosol-can", "bin_category": "recycling", "preparation_steps": ["Empty it."], "basis": "explicit", "source_excerpt": "Empty aerosol cans"},
+    {"item_id": "foil-clean", "bin_category": "recycling", "preparation_steps": ["Clean it."], "basis": "explicit", "source_excerpt": "Clean foil and foil trays"},
+    {"item_id": "plastic-carrier-bag", "bin_category": "recycling", "preparation_steps": [], "basis": "explicit", "source_excerpt": "Plastic carrier bags"},
+    {"item_id": "lid-cap", "bin_category": "recycling", "preparation_steps": [], "basis": "explicit", "source_excerpt": "Plastic and metal lids, caps and bottle tops"},
+
+    {"item_id": "general-waste", "bin_category": "general_waste", "preparation_steps": [], "basis": "explicit", "source_excerpt": "General waste that cannot go in your green bin"},
+    {"item_id": "hard-plastic", "bin_category": "general_waste", "preparation_steps": [], "basis": "implied", "source_excerpt": "Hard plastics, cling film or bubble wrap (green bin: No thanks)"},
+    {"item_id": "cling-film-bubble-wrap", "bin_category": "general_waste", "preparation_steps": [], "basis": "implied", "source_excerpt": "Hard plastics, cling film or bubble wrap (green bin: No thanks)"},
+    {"item_id": "polystyrene", "bin_category": "general_waste", "preparation_steps": [], "basis": "implied", "source_excerpt": "Expanded polystyrene (green bin: No thanks)"},
+    {"item_id": "crisp-packet-sweet-wrapper", "bin_category": "general_waste", "preparation_steps": [], "basis": "implied", "source_excerpt": "Food waste, crisp packets or sweet wrappers (green bin: No thanks)"},
+    {"item_id": "textiles-nappies", "bin_category": "general_waste", "preparation_steps": [], "basis": "implied", "source_excerpt": "Textiles or nappies (green bin: No thanks)"},
+    {"item_id": "black-bin-bag", "bin_category": "general_waste", "preparation_steps": [], "basis": "implied", "source_excerpt": "Black bags (green bin: No thanks)"},
+    {"item_id": "drinking-glass-crockery", "bin_category": "general_waste", "preparation_steps": [], "basis": "implied", "source_excerpt": "Drinking glasses, crockery or Pyrex (green bin: No thanks)"},
+    {"item_id": "wood", "bin_category": "general_waste", "preparation_steps": [], "basis": "implied", "source_excerpt": "Paint tins, garden waste or wood (green bin: No thanks)"},
+
+    {"item_id": "meat-fish-bones", "bin_category": "food_waste", "preparation_steps": [], "basis": "explicit", "source_excerpt": "Meat and fish, including the bones"},
+    {"item_id": "egg-nut-shells", "bin_category": "food_waste", "preparation_steps": [], "basis": "explicit", "source_excerpt": "Shells of fish, nuts and eggs"},
+    {"item_id": "dairy-food", "bin_category": "food_waste", "preparation_steps": [], "basis": "explicit", "source_excerpt": "Dairy food"},
+    {"item_id": "fruit-and-veg", "bin_category": "food_waste", "preparation_steps": [], "basis": "explicit", "source_excerpt": "Fruit and vegetables"},
+    {"item_id": "bread-cakes-pastries", "bin_category": "food_waste", "preparation_steps": [], "basis": "explicit", "source_excerpt": "Bread, cakes and pastries"},
+    {"item_id": "rice-pasta-beans", "bin_category": "food_waste", "preparation_steps": [], "basis": "explicit", "source_excerpt": "Rice, pasta and beans"},
+    {"item_id": "leftover-food", "bin_category": "food_waste", "preparation_steps": [], "basis": "explicit", "source_excerpt": "Leftover, mouldy or expired food"},
+    {"item_id": "tea-bags-grounds", "bin_category": "food_waste", "preparation_steps": [], "basis": "explicit", "source_excerpt": "Tea bags and tea and coffee grounds"},
+
+    {"item_id": "garden-waste", "bin_category": "garden_waste", "preparation_steps": [], "basis": "explicit", "source_excerpt": "You can use our collection scheme to throw garden waste away."},
+
+    {"item_id": "battery", "bin_category": "special_drop_off", "preparation_steps": ["Do not put in any household bin.", "Small batteries: put in a small tied bag on top of your bin, or drop off at a supermarket, the Millmead offices or a Community Recycling Centre."], "basis": "explicit", "source_excerpt": "Batteries, including those found in everyday items like vapes, must not be placed into any household bin."},
+    {"item_id": "vape", "bin_category": "special_drop_off", "preparation_steps": ["Do not put in any household bin.", "Take to a supermarket, the Millmead offices or a Community Recycling Centre."], "basis": "explicit", "source_excerpt": "Batteries, including those found in everyday items like vapes, must not be placed into any household bin."},
+
+    {"item_id": "gas-canister", "bin_category": "not_accepted", "preparation_steps": [], "basis": "explicit", "source_excerpt": "Gas canisters (black bin: No thanks)"},
+    {"item_id": "paint-tin", "bin_category": "not_accepted", "preparation_steps": [], "basis": "explicit", "source_excerpt": "Paint cans (black bin: No thanks); Paint tins (green bin: No thanks)"},
+    {"item_id": "asbestos-soil-rubble", "bin_category": "not_accepted", "preparation_steps": [], "basis": "explicit", "source_excerpt": "Asbestos, soil, rubble or building material (black bin: No thanks)"}
+  ]
+}

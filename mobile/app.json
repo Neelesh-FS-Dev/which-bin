@@ -1,0 +1,49 @@
+{
+  "expo": {
+    "name": "Which Bin",
+    "slug": "which-bin",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.example.whichbin",
+      "infoPlist": {
+        "NSCameraUsageDescription": "Which Bin uses the camera only to read barcodes you scan. Photos are not taken or stored.",
+        "NSLocationWhenInUseUsageDescription": "Which Bin uses your location once to suggest your council. Your location is not stored or sent to us."
+      }
+    },
+    "android": {
+      "package": "com.example.whichbin",
+      "predictiveBackGestureEnabled": false,
+      "permissions": [
+        "android.permission.CAMERA",
+        "android.permission.ACCESS_COARSE_LOCATION"
+      ]
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "scheme": "whichbin",
+    "plugins": [
+      "expo-router",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Which Bin uses the camera only to read barcodes you scan. Photos are not taken or stored."
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Which Bin uses your location once to suggest your council. Your location is not stored or sent to us."
+        }
+      ],
+      "expo-sqlite",
+      "@sentry/react-native",
+      "expo-asset",
+      "expo-font"
+    ]
+  }
+}

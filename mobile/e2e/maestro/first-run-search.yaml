@@ -1,0 +1,22 @@
+# Debug build on the iOS simulator, with Metro running. clearState is off so the dev-client keeps its server address.
+appId: com.example.whichbin
+---
+- launchApp:
+    clearState: false
+- runFlow:
+    when:
+      visible: "Find out which bin"
+    commands:
+      - tapOn: "Choose Guildford Borough Council"
+- assertVisible: "Which bin?"
+- tapOn: "Search for an item"
+- inputText: "tin"
+- pressKey: Enter
+- extendedWaitUntil:
+    visible: ".*Green recycling bin.*"
+    timeout: 10000
+- tapOn: ".*Tins, cans and cartons.*"
+- extendedWaitUntil:
+    visible: "Before you put it in"
+    timeout: 10000
+- assertVisible: ".*Checked on.*"

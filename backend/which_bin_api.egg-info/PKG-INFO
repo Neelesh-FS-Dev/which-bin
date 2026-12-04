@@ -1,0 +1,29 @@
+Metadata-Version: 2.4
+Name: which-bin-api
+Version: 0.1.0
+Summary: Which Bin API: which recycling or waste bin an item belongs in, by council.
+Requires-Python: >=3.12
+Requires-Dist: fastapi>=0.115
+Requires-Dist: pydantic>=2.7
+Requires-Dist: pydantic-settings>=2.3
+Requires-Dist: sqlalchemy>=2.0.30
+Requires-Dist: alembic>=1.13
+Requires-Dist: psycopg[binary]>=3.2
+Requires-Dist: redis>=5.0
+Requires-Dist: rapidfuzz>=3.9
+Requires-Dist: httpx>=0.27
+Requires-Dist: jsonschema>=4.22
+Requires-Dist: prometheus-client>=0.20
+Requires-Dist: uvicorn>=0.30
+Requires-Dist: opentelemetry-api>=1.25
+Requires-Dist: opentelemetry-sdk>=1.25
+Requires-Dist: sentry-sdk>=2.0
+Requires-Dist: opentelemetry-exporter-otlp-proto-http>=1.25
+Provides-Extra: dev
+Requires-Dist: pytest>=8; extra == "dev"
+Requires-Dist: pytest-cov>=5; extra == "dev"
+Requires-Dist: respx>=0.21; extra == "dev"
+Requires-Dist: ruff>=0.5; extra == "dev"
+Requires-Dist: mypy>=1.10; extra == "dev"
+Requires-Dist: types-jsonschema; extra == "dev"
+Requires-Dist: types-PyYAML; extra == "dev"

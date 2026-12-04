@@ -1,0 +1,9 @@
+node_modules/
+.expo/
+dist/
+web-build/
+*.orig.*
+# Continuous native generation: never commit these by hand
+ios/
+android/
+.env*.local

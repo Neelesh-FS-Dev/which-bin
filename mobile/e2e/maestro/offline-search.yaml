@@ -1,0 +1,13 @@
+# Run after the catalogue has synced once. Stop the API first (the app then has no network path to it).
+# The search must answer from the on-device catalogue and say that it is offline.
+appId: com.example.whichbin
+---
+- launchApp:
+    clearState: false
+- tapOn: "Search for an item"
+- inputText: "tin"
+- pressKey: Enter
+- extendedWaitUntil:
+    visible: ".*offline.*"
+    timeout: 10000
+- assertVisible: ".*Green recycling bin.*"
