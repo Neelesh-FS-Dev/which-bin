@@ -227,7 +227,7 @@ These need a person, not code:
 4. **Open Food Facts API conditions.** The terms of use and an Open Food Facts maintainer's guidance both allow the per-lookup cache. The API documentation page itself was not read. Read it, and set `OFF_CONTACT` to a real address.
 5. **Staging load test.** No staging environment exists. Repeat the cached search test on staging hardware, with the production image and real rate limits.
 6. **Privacy review.** The code matches the privacy text. Reports store a hashed device ID, the query, the note, and the rule version the user saw. They store no IP address. Settings says the same. A person still needs to sign off on the wording.
-7. **GitHub Actions.** The workflow is written, but it has not run. The Postgres and Redis service containers in CI are unverified. Pushing a branch to run it needs your go-ahead.
+7. **GitHub Actions.** The workflow runs on each push to `main`. The first run started with the initial push. Check the Actions tab for its result. The Postgres and Redis service containers in CI were not verified locally.
 8. **Android.** The Maestro flows have run only on iOS. Run them on an Android emulator before release.
 9. **Production signing and identifiers.** The bundle identifier `com.example.whichbin`, the `example.org` API URLs in `mobile/eas.json`, and the Sentry settings are placeholders.
 
