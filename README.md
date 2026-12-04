@@ -9,6 +9,26 @@ Tell it an item, or scan a barcode, and it says which bin to use where you live.
 - `openapi/contract.yaml`: the API contract. `openapi/openapi.json` is generated from the code and checked in CI.
 - `docs/`: architecture, data model, matching, licensing, and ADRs in `docs/adr/`.
 
+## Where to start (handoff)
+
+Status as of 2026-12-04. Repo: https://github.com/Neelesh-FS-Dev/which-bin (public, `main`).
+
+**Done and verified locally**
+- Backend: 126 tests pass, coverage 94%, ruff format and lint, mypy strict, OpenAPI up to date.
+- Mobile: 80 Jest tests, typecheck, lint, expo-doctor 20/20.
+- Docker image and the compose stack. iOS simulator build and three Maestro flows pass.
+- Walkthrough video (not in this repo): `/Users/neeleshyadav/which-bin-video/outputs/final.mp4`, with script, captions, post and QA notes next to it.
+
+**Open right now**
+1. **CI backend job fails** on the `pytest --cov` step. The `ruff format` failure was fixed in `5748154`. The pytest failure has not been read yet. Start with `gh run view 47359485703 --log-failed`. The mobile job passes.
+2. **Nothing is posted to LinkedIn yet.** The post text is in the video folder, and it links to this repo.
+3. **Guildford reuse licence** is not confirmed in writing, so that region must not be published.
+
+**Next steps, in order**
+1. Read the CI log above, fix the pytest step, and push. Then check that both jobs go green.
+2. Post the video and text on LinkedIn.
+3. Work through the open items below.
+
 ## Architecture
 
 ```mermaid
@@ -227,7 +247,7 @@ These need a person, not code:
 4. **Open Food Facts API conditions.** The terms of use and an Open Food Facts maintainer's guidance both allow the per-lookup cache. The API documentation page itself was not read. Read it, and set `OFF_CONTACT` to a real address.
 5. **Staging load test.** No staging environment exists. Repeat the cached search test on staging hardware, with the production image and real rate limits.
 6. **Privacy review.** The code matches the privacy text. Reports store a hashed device ID, the query, the note, and the rule version the user saw. They store no IP address. Settings says the same. A person still needs to sign off on the wording.
-7. **GitHub Actions.** The workflow runs on each push to `main`. The first run started with the initial push. Check the Actions tab for its result. The Postgres and Redis service containers in CI were not verified locally.
+7. **GitHub Actions.** The workflow runs on every push to `main`. The backend job fails at `pytest --cov` on the latest runs; the cause is not read yet (see Where to start). The mobile job passes.
 8. **Android.** The Maestro flows have run only on iOS. Run them on an Android emulator before release.
 9. **Production signing and identifiers.** The bundle identifier `com.example.whichbin`, the `example.org` API URLs in `mobile/eas.json`, and the Sentry settings are placeholders.
 
